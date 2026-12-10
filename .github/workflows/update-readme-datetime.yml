@@ -1,0 +1,82 @@
+name: Update README date time
+
+on:
+  schedule:
+    # Checked hourly (on the hour) so a delayed or dropped midnight run still
+    # gets stamped on the same GMT+7 day. Only one commit is made per day.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme-datetime
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write the real GMT+7 date time into the second line of README.md
+        id: stamp
+        env:
+          # Manual runs always refresh the stamp; scheduled runs only once per day.
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime
+          import os
+          import re
+
+          tz = datetime.timezone(datetime.timedelta(hours=7))
+          now = datetime.datetime.now(tz)
+          stamp = now.strftime("%Y-%m-%d %H:%M:%S")
+          today = stamp[:10]
+
+          path = "README.md"
+          with open(path, "rb") as f:
+              lines = f.read().splitlines(keepends=True)
+
+          if len(lines) < 2:
+              raise SystemExit("README.md must have at least two lines")
+
+          output = os.environ.get("GITHUB_OUTPUT")
+
+          def report(changed, message):
+              print(message)
+              print(f"changed={changed}")
+              print(f"stamp={stamp}")
+              if output:
+                  with open(output, "a", encoding="utf-8") as fh:
+                      fh.write(f"changed={changed}\nstamp={stamp}\n")
+
+          existing = re.search(rb"\d{4}-\d{2}-\d{2}", lines[1])
+          force = os.environ.get("FORCE") == "true"
+          if existing and existing.group(0).decode() == today and not force:
+              report("false", f"README.md already stamped for {today}")
+          else:
+              eol = b"\r\n" if lines[1].endswith(b"\r\n") else b"\n"
+              lines[1] = f"<!-- Last updated: {stamp} (GMT+7) -->".encode() + eol
+              with open(path, "wb") as f:
+                  f.writelines(lines)
+              report("true", f"Stamped README.md line 2 with {stamp}")
+          PY
+
+      - name: Commit and push if the README changed
+        if: steps.stamp.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- README.md; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update README date time (${{ steps.stamp.outputs.stamp }} GMT+7)"
+          git push
