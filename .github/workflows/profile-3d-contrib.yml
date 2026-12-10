@@ -24,7 +24,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-      - name: Rewrite the donut without HTML, CSS, PHP, JavaScript and TypeScript
+      - name: Rewrite the donut without HTML, CSS, SCSS, PHP, JavaScript and TypeScript
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}

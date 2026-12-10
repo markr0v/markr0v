@@ -3,8 +3,9 @@
 
 github-profile-3d-contrib bakes a language pie into each SVG, built from the top
 5 commit languages plus a lumped "other" slice. This rewrites that group using
-real per-language code volume from the GitHub API, with HTML, CSS, PHP,
+real per-language code volume from the GitHub API, with HTML, CSS, SCSS, PHP,
 JavaScript and TypeScript excluded, so the legend lists the other languages.
+Languages in PINNED get a named slot regardless of their size.
 """
 
 import json
@@ -14,7 +15,9 @@ import re
 import sys
 import urllib.request
 
-EXCLUDED = {"html", "css", "php", "javascript", "typescript"}
+EXCLUDED = {"html", "css", "scss", "php", "javascript", "typescript"}
+# Languages given a named slot even when smaller than the rest of the tail.
+PINNED = {"hack"}
 TOP_N = 5
 OTHER_COLOR = "#444444"
 FALLBACK_COLORS = [
@@ -71,13 +74,17 @@ def fetch(login, token):
 
 
 def build_slices(totals):
-    """Drop the excluded languages, keep the top N, fold the rest into other."""
+    """Drop the excluded languages, keep the top N (plus pinned), lump the rest."""
     kept = [(name, size, color) for name, (size, color) in totals.items()
             if name.lower() not in EXCLUDED and size > 0]
     kept.sort(key=lambda row: row[1], reverse=True)
     if not kept:
         raise SystemExit("No languages left after exclusions")
-    head, tail = kept[:TOP_N], kept[TOP_N:]
+    pinned = [row for row in kept if row[0].lower() in PINNED][:TOP_N]
+    rest = [row for row in kept if row[0].lower() not in PINNED]
+    head = pinned + rest[:TOP_N - len(pinned)]
+    head.sort(key=lambda row: row[1], reverse=True)
+    tail = rest[TOP_N - len(pinned):]
     rows = [(name, size, color or FALLBACK_COLORS[i % len(FALLBACK_COLORS)])
             for i, (name, size, color) in enumerate(head)]
     if tail:
