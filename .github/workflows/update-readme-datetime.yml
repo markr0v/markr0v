@@ -2,9 +2,10 @@ name: Update README date time
 
 on:
   schedule:
-    # Checked hourly (on the hour) so a delayed or dropped midnight run still
-    # gets stamped on the same GMT+7 day. Only one commit is made per day.
-    - cron: "0 * * * *"
+    # Checked hourly off the top of the hour: GitHub delays or drops scheduled
+    # runs during the high-load window at :00. A missed tick is still covered by
+    # the next one, and only one commit is made per GMT+7 day.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
