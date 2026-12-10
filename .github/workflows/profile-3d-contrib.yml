@@ -24,8 +24,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-      - name: Remove the language donut from the SVGs
-        run: python3 .github/scripts/strip_donut.py
+      - name: Rewrite the donut without HTML, CSS, PHP, JavaScript and TypeScript
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/language_donut.py
       - name: Commit & Push
         run: |
           set -euo pipefail
