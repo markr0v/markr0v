@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="334" viewBox="0 0 640 334" role="img" aria-label="Language breakdown excluding HTML, TypeScript and JavaScript">
+<style>text { font-family: "Segoe UI", Ubuntu, Helvetica, Arial, sans-serif; }.title { fill: #c9d1d9; font-size: 16px; font-weight: 600; }.lang { fill: #c9d1d9; font-size: 13px; }.pct { fill: #8b949e; font-size: 12px; }.note { fill: #6e7681; font-size: 11px; }</style>
+<rect width="640" height="334" fill="#0d1117"/>
+<text class="title" x="24" y="34">Top languages</text>
+<text class="note" x="24" y="52">HTML, TypeScript and JavaScript excluded</text>
+<g transform="rotate(-90 150 160)">
+<circle cx="150" cy="160" r="90" fill="none" stroke="#21262d" stroke-width="30"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#4F5D95" stroke-width="30" stroke-dasharray="239.10 326.39" stroke-dashoffset="-0.00"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#663399" stroke-width="30" stroke-dasharray="129.86 435.62" stroke-dashoffset="-240.60"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#f34b7d" stroke-width="30" stroke-dasharray="55.21 510.28" stroke-dashoffset="-371.96"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#3572A5" stroke-width="30" stroke-dasharray="29.76 535.72" stroke-dashoffset="-428.67"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#c6538c" stroke-width="30" stroke-dasharray="28.51 536.97" stroke-dashoffset="-459.93"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#e38c00" stroke-width="30" stroke-dasharray="19.49 545.99" stroke-dashoffset="-489.95"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#00B4AB" stroke-width="30" stroke-dasharray="12.66 552.83" stroke-dashoffset="-510.94"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#1d365d" stroke-width="30" stroke-dasharray="11.34 554.15" stroke-dashoffset="-525.10"/>
+<circle cx="150" cy="160" r="90" fill="none" stroke="#8b949e" stroke-width="30" stroke-dasharray="26.05 539.43" stroke-dashoffset="-537.93"/>
+</g>
+<rect x="300" y="101" width="12" height="12" rx="2" fill="#4F5D95"/>
+<text class="lang" x="320" y="110">PHP</text>
+<text class="pct" x="600" y="110" text-anchor="end">42.5%</text>
+<rect x="300" y="127" width="12" height="12" rx="2" fill="#663399"/>
+<text class="lang" x="320" y="136">CSS</text>
+<text class="pct" x="600" y="136" text-anchor="end">23.2%</text>
+<rect x="300" y="153" width="12" height="12" rx="2" fill="#f34b7d"/>
+<text class="lang" x="320" y="162">C++</text>
+<text class="pct" x="600" y="162" text-anchor="end">10.0%</text>
+<rect x="300" y="179" width="12" height="12" rx="2" fill="#3572A5"/>
+<text class="lang" x="320" y="188">Python</text>
+<text class="pct" x="600" y="188" text-anchor="end">5.5%</text>
+<rect x="300" y="205" width="12" height="12" rx="2" fill="#c6538c"/>
+<text class="lang" x="320" y="214">SCSS</text>
+<text class="pct" x="600" y="214" text-anchor="end">5.3%</text>
+<rect x="300" y="231" width="12" height="12" rx="2" fill="#e38c00"/>
+<text class="lang" x="320" y="240">TSQL</text>
+<text class="pct" x="600" y="240" text-anchor="end">3.7%</text>
+<rect x="300" y="257" width="12" height="12" rx="2" fill="#00B4AB"/>
+<text class="lang" x="320" y="266">Dart</text>
+<text class="pct" x="600" y="266" text-anchor="end">2.5%</text>
+<rect x="300" y="283" width="12" height="12" rx="2" fill="#1d365d"/>
+<text class="lang" x="320" y="292">Less</text>
+<text class="pct" x="600" y="292" text-anchor="end">2.3%</text>
+<rect x="300" y="309" width="12" height="12" rx="2" fill="#8b949e"/>
+<text class="lang" x="320" y="318">Other</text>
+<text class="pct" x="600" y="318" text-anchor="end">4.9%</text>
+</svg>
