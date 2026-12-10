@@ -117,13 +117,6 @@
 
 <img width="100%" src="./profile-3d-contrib/profile-night-rainbow.svg" alt="markr0v 3D contribution graph"/>
 
-## 📊 &nbsp;Languages
-
-<br>
-
-<img width="100%" src="./assets/language-donut.svg" alt="markr0v language breakdown excluding HTML, TypeScript and JavaScript"/>
-
-
 
 ##
 
